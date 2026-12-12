@@ -1,1 +1,413 @@
-<h1>joat.help is live</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOAT demo</title>
+<meta name="description" content="A demo of JOAT, a marketplace where verified adults offer their skills and prices for paid tasks. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F5,#0B1222);--card:light-dark(#FFFFFF,#131D33);--ink:light-dark(#14213D,#E8ECF4);--mute:light-dark(#56607A,#A5AEC2);--line:light-dark(#E2E3E0,#26324D);--navy:#1E3A5F;--deep:light-dark(#14213D,#08101F);--teal:light-dark(#0E7490,#3CC7B8);--tint:light-dark(#D3EEF5,#10384A);--tintink:light-dark(#0B5566,#A5E4F2);--gold:light-dark(#B45309,#F5B252)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:0}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:none;background:var(--navy);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.av{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--tintink);font-weight:700}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;color:#fff;text-decoration:none;letter-spacing:.02em;display:inline-block;transform:skewX(-12deg)}
+header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header nav a{color:#D6DDEA;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+header nav a:hover{background:#ffffff14;color:#fff}
+header .join{background:#3CC7B8;color:#08101F;font-weight:700}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top">JOAT</a>
+<nav aria-label="Main">
+<a href="#browse">Browse</a><a href="#leaderboard">Leaderboard</a><a href="#fees">How it works</a><a href="#safety">Safety</a><a class="join" href="#join">Become a JOAT</a>
+</nav>
+</div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:clamp(32px,6vw,80px) clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);color:#fff}
+.hero p{color:#C3CCDD;font-size:17px;max-width:34em;margin:16px 0 24px}
+.search{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;max-width:560px}
+.search input{flex:1;border:none;outline:none;padding:0 12px;min-height:48px;color:#14213D;background:transparent}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:3px solid #3CC7B8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff33;background:transparent;color:#fff;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:#3CC7B8;border-color:#3CC7B8;color:#08101F}
+.podium{background:#14213D;border:1px solid #2B3D63;border-radius:24px;padding:22px}
+.podium h2{font-size:18px;color:#fff;margin-bottom:4px}
+.podium .sub{color:#A5AEC2;font-size:14px;margin-bottom:16px}
+.prow{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:#1B2A4A;margin-top:10px;color:#fff;text-decoration:none;border:none;width:100%;text-align:left}
+.prow:hover{background:#22355C}
+.rank{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#F5B252;color:#3A2104;font-weight:700}
+.prow .av{width:48px;height:48px;background:#10384A;color:#A5E4F2}
+.prow b{display:block}.prow small{color:#A5AEC2;font-size:13px}
+.prow .sc{margin-left:auto;text-align:right;font-weight:700;font-size:18px;color:#3CC7B8}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1>Get it done by someone who's great at it</h1>
+<p>Hire a JOAT: a verified person 18+ who's great at cleaning, moving, repairs, tutoring and more. You see their skills and prices up front, and you only pay when the job is done.</p>
+<form class="search" id="sform" role="search">
+<input id="q" type="search" placeholder="What do you need done?" aria-label="Search skills or names">
+<button class="btn" type="submit">Search</button>
+</form>
+<div class="chips" id="chips" role="group" aria-label="Categories"></div>
+</div>
+<aside class="podium" aria-labelledby="podh">
+<h2 id="podh">Top JOATs this week</h2>
+<div class="sub">From the JOAT leaderboard</div>
+<div id="podium"></div>
+</aside>
+</div></section>
+
+<style>
+.sec{padding-block:clamp(36px,5vw,72px)}
+.sec h2{font-size:clamp(28px,3.6vw,40px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;color:var(--ink);width:100%}
+.card:hover{border-color:var(--teal)}
+.card .top{display:flex;gap:12px;align-items:center}
+.card .av{width:52px;height:52px;font-size:17px}
+.card b{font-size:17px;display:block}
+.card .sk{color:var(--mute);font-size:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.meta strong{color:var(--ink);font-size:17px}
+.star{color:var(--gold);font-weight:700}
+.verified{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;color:var(--teal)}
+.empty{padding:32px;text-align:center;color:var(--mute);background:var(--card);border-radius:20px;border:1px dashed var(--line)}
+</style>
+<section class="sec" id="browse"><div class="wrap">
+<div class="head">
+<h2 id="bh">Browse JOATs</h2>
+<span class="demo">Sample profiles for the demo</span>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.lb{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:inline-grid;grid-template-columns:repeat(3,auto);gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.tabs button{min-height:44px;padding:0 16px;border:none;border-radius:10px;background:transparent;color:var(--mute);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rule{color:var(--mute);margin:8px 0 0;max-width:46em}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right}
+.who{display:flex;align-items:center;gap:10px}
+.who .av{width:38px;height:38px;font-size:13px}
+.who button{background:none;border:none;color:var(--ink);font-weight:600;padding:0;text-align:left;min-height:44px}
+.who button:hover{color:var(--teal)}
+.bar{height:8px;border-radius:4px;background:var(--line);min-width:60px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.rk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;color:var(--mute)}
+.rk.t{background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)}
+.lbrow{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:16px}
+.lbc{display:flex;gap:8px;flex-wrap:wrap}
+.city{display:flex;align-items:center;gap:10px;font-size:15px}
+.city select{min-width:170px}
+.bdg{display:flex;gap:6px;flex-wrap:wrap}
+.bdg span{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:600;background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)}
+.bdg span.o{background:var(--navy);color:#fff}
+.lbc button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:500}
+.lbc button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#08101F)}
+@media(max-width:600px){.bar{display:none}}
+</style>
+<section class="sec lb" id="leaderboard"><div class="wrap">
+<div class="head">
+<div>
+<h2>Leaderboard</h2>
+<p class="rule">Each verified review from a completed job is worth 3 points. A referral is worth 1 point once the new person finishes a paid job, up to 5 a week.</p>
+</div>
+<div class="tabs" role="group" aria-label="Time period" id="tabs">
+<button type="button" data-p="w" aria-pressed="true">This week</button>
+<button type="button" data-p="m" aria-pressed="false">This month</button>
+<button type="button" data-p="a" aria-pressed="false">All time</button>
+</div>
+</div>
+<div class="lbrow"><div class="lbc" id="lbcats" role="group" aria-label="Industry"></div><label class="city" for="lcity">City<select id="lcity"></select></label></div>
+<table class="stack">
+<thead><tr><th>Rank</th><th>JOAT</th><th class="num">Rating</th><th class="num">Reviews</th><th class="num">Referrals</th><th class="num">Score</th><th aria-hidden="true"></th></tr></thead>
+<tbody id="lbody"></tbody>
+</table>
+<p class="demo">Sample rankings for the demo.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fee{background:var(--deep);color:#fff;border-radius:20px;padding:24px}
+.fee h3{font-size:22px;margin-bottom:14px;color:#fff}
+.frow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff1f;color:#C3CCDD}
+.frow b{color:#fff}
+.big{font-family:'Space Grotesk',sans-serif;font-size:44px;color:#3CC7B8;font-weight:700;line-height:1}
+@media(max-width:760px){.steps,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="fees"><div class="wrap">
+<h2>How JOAT works</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Pick a JOAT</h3><p>Compare skills, prices and verified reviews, then book the service you need.</p></div>
+<div class="step"><div class="n">2</div><h3>Payment is held</h3><p>Your payment is held securely while the work gets done. Your JOAT can see it's covered.</p></div>
+<div class="step"><div class="n">3</div><h3>Mark it complete</h3><p>When you mark the job done, your JOAT gets paid and you can leave a review.</p></div>
+</div>
+<div class="split">
+<div class="fee">
+<h3>Customers pay</h3>
+<div class="big">5%</div>
+<p style="color:#C3CCDD">service fee on top of the pro's price</p>
+<div class="frow"><span>$90 cleaning job</span><b>$90.00</b></div>
+<div class="frow"><span>Service fee</span><b>$4.50</b></div>
+<div class="frow" style="border:0"><span>You pay</span><b>$94.50</b></div>
+</div>
+<div class="fee" style="background:var(--navy)">
+<h3>JOATs pay</h3>
+<div class="big">5%</div>
+<p style="color:#C3CCDD">taken from each payout, nothing up front</p>
+<div class="frow"><span>$90 cleaning job</span><b>$90.00</b></div>
+<div class="frow"><span>JOAT fee</span><b>−$4.50</b></div>
+<div class="frow" style="border:0"><span>You receive</span><b>$85.50</b></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.safe{background:var(--deep);color:#fff}
+.safe h2{color:#fff}
+.safe .lead{color:#C3CCDD;max-width:40em;margin:12px 0 28px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sc{background:#1B2A4A;border-radius:20px;padding:22px}
+.sc h3{font-size:20px;color:#fff;margin-bottom:12px}
+.sc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#C3CCDD}
+.sc li{display:flex;gap:10px}
+.sc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#3CC7B8;margin-top:9px}
+.sc b{color:#fff;font-weight:600}
+@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec safe" id="safety"><div class="wrap">
+<h2>Safety on both sides</h2>
+<p class="lead">JOATs often work inside customers' homes, so everyone on JOAT is verified, not just the JOATs.</p>
+<div class="sg">
+<div class="sc"><h3>Customers are verified</h3><ul>
+<li><span><b>Email and phone checked</b>, one account each</span></li>
+<li><span><b>A real payment card</b> on file before booking</span></li>
+<li><span><b>Photo ID check</b> before a first in-person job</span></li>
+<li><span>A <b>Verified customer</b> badge on every request</span></li>
+</ul></div>
+<div class="sc"><h3>JOATs stay in control</h3><ul>
+<li><span><b>Accept or decline</b> every request</span></li>
+<li><span><b>The exact address is shared</b> only after accepting</span></li>
+<li><span><b>JOATs rate customers</b> too, and everyone sees it</span></li>
+<li><span><b>Report and block</b>, with serious reports reviewed fast</span></li>
+</ul></div>
+<div class="sc"><h3>During the job</h3><ul>
+<li><span><b>In-app chat and calls</b>, so no personal numbers are shared</span></li>
+<li><span><b>Check in and out</b>, and share the job with a friend</span></li>
+<li><span>An <b>emergency button</b> that calls 911</span></li>
+<li><span>Payment held until the job is marked done</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.joinb{background:#3CC7B8;color:#14213D}
+.joinb .req li{background:#fff;color:#14213D}
+.joinb .demo{color:#3A4560}
+form.su{color:#14213D}
+form.su input,form.su select{background:#F7F7F5;color:#14213D;border-color:#D5D7D2}
+.joinb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.joinb h2{color:#14213D}
+.req{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.req li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 16px}
+.req svg{flex:none;margin-top:2px}
+form.su{background:#fff;border-radius:20px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:400}
+.ok{background:var(--tint);color:var(--tintink);border-radius:12px;padding:12px 14px;font-size:15px}
+@media(max-width:820px){.joinb .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec joinb" id="join"><div class="wrap">
+<div>
+<h2>Become a JOAT</h2>
+<p style="margin:12px 0 0">Set your own skills and prices. To keep JOAT safe and the leaderboard fair, every JOAT account needs:</p>
+<ul class="req">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5-5"/></svg><span><b>Age 18 or over</b></span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>A verified email and phone number</b><br><span class="demo">Each can be used on one account only. Throwaway emails and internet phone numbers aren't accepted.</span></span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg><span><b>A photo ID check</b><br><span class="demo">Required before you can get paid or cash in referral rewards.</span></span></li>
+</ul>
+</div>
+<form class="su" id="su" novalidate>
+<h3 style="font-size:22px">Create your JOAT account</h3>
+<label for="em">Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label for="ph">Mobile number<input id="ph" type="tel" autocomplete="tel" placeholder="(555) 010-0000"></label>
+<label for="sk">Main skill<select id="sk"></select></label>
+<p class="demo" id="sknote" style="margin:-6px 0 0" aria-live="polite"></p>
+<button class="btn" type="submit">Send verification codes</button>
+<div id="sumsg" aria-live="polite"></div>
+<p class="demo" style="margin:0">Demo only: nothing you type here is saved or sent.</p>
+</form>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#A5AEC2;padding-block:32px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+</style>
+<footer><div class="wrap">
+<span class="logo" style="font-size:20px">JOAT</span>
+<span>Demo website · sample data · no real payments</span>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#08101Fb3;z-index:10;display:none;justify-content:flex-end}
+.ov.on{display:flex}
+.panel{background:var(--bg);width:min(520px,100%);height:100%;overflow-y:auto;padding:20px max(20px,4vw) 32px;display:flex;flex-direction:column;gap:18px}
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1}
+.pid{display:flex;gap:16px;align-items:center}
+.pid .av{width:76px;height:76px;font-size:26px}
+.pid h2{font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 0}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:13px;color:var(--mute)}
+.svc{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer}
+.svc:has(input:checked){border:2px solid var(--navy)}
+:root[data-theme=dark] .svc:has(input:checked),.svc:has(input:checked){outline:0}
+.svc input{min-height:auto;width:20px;height:20px;accent-color:var(--navy);margin:0}
+.svc span{flex:1}
+.svc small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{border-top:1px solid var(--line);padding-top:8px;font-weight:700;font-size:18px}
+.hold{display:flex;gap:10px;font-size:14px;color:var(--mute)}
+</style>
+<div class="ov" id="ov" aria-hidden="true">
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pname" id="panel"></div>
+</div>
+
+<script>
+{
+const cats=['All','Cleaning','Moving & hauling','Handyman & repairs','Yard & outdoor','Auto','Pets','Errands & personal help','Tutoring & lessons','Tech help','Creative & design','Writing & admin','Events'];
+const remote=['Creative & design','Writing & admin'];
+const licensed={'Handyman & repairs':'Bigger jobs can count as contracting, which needs a state contractor\'s license. You\'ll add your license number if you offer those.'};
+const pros=[
+{id:'maria',ct:'Los Angeles',i:'MR',n:'Maria R.',c:'Cleaning',sk:'Home cleaning · Organizing',r:4.9,jobs:128,rev:{w:9,m:31,a:96},ref:{w:2,m:6,a:14},s:[['Standard cleaning','3 hours, kitchen, bath, floors',90],['Move-out clean','Up to 2 bedrooms',180],['Closet organizing','Per closet',60]]},
+{id:'devon',ct:'Los Angeles',i:'DK',n:'Devon K.',c:'Moving & hauling',sk:'Furniture assembly · Moving',r:4.8,jobs:94,rev:{w:8,m:27,a:71},ref:{w:5,m:11,a:22},s:[['Furniture assembly','Per item, most flat-packs',45],['Moving help','2 hours, local',100],['TV wall mount','Up to 65 in.',85]]},
+{id:'aisha',ct:'San Diego',i:'AL',n:'Aisha L.',c:'Creative & design',sk:'Logo & flyer design',r:5.0,jobs:61,rev:{w:11,m:29,a:58},ref:{w:4,m:9,a:19},s:[['Logo design','3 concepts, 2 revisions',150],['Event flyer','Print and social sizes',75],['Business card','Front and back',50]]},
+{id:'tomas',ct:'Sacramento',i:'TN',n:'Tomás N.',c:'Tutoring & lessons',sk:'Math & SAT tutoring',r:4.9,jobs:77,rev:{w:6,m:20,a:63},ref:{w:1,m:4,a:9},s:[['Math tutoring','1 hour, grades 6–12',40],['SAT prep session','90 minutes',65],['College essay review','One essay',55]]},
+{id:'keisha',ct:'Los Angeles',i:'KB',n:'Keisha B.',c:'Errands & personal help',sk:'Pet sitting · Errands',r:4.8,jobs:110,rev:{w:7,m:24,a:84},ref:{w:3,m:7,a:12},s:[['Grocery run','Up to 1 hour',30],['Dog walking','45 minutes',25],['Pet sitting','Overnight',80]]},
+{id:'sam',ct:'Sacramento',i:'SP',n:'Sam P.',c:'Handyman & repairs',sk:'Repairs · Yard work · Hauling',r:4.7,jobs:52,rev:{w:5,m:16,a:41},ref:{w:2,m:3,a:8},s:[['Small repairs','2 hours, most fixes',95],['Yard cleanup','Half day',140],['Junk hauling','Pickup-truck load',120]]},
+{id:'jin',ct:'San Diego',i:'JW',n:'Jin W.',c:'Tech help',sk:'Phone & laptop repair',r:4.8,jobs:39,rev:{w:4,m:13,a:33},ref:{w:0,m:2,a:5},s:[['Screen replacement','Parts extra',60],['Laptop tune-up','Cleanup and setup',70],['Home Wi-Fi setup','Router and devices',65]]},
+{id:'luis',ct:'San Diego',i:'LM',n:'Luis M.',c:'Yard & outdoor',sk:'Lawn care · Pressure washing',r:4.8,jobs:67,rev:{w:7,m:21,a:55},ref:{w:2,m:5,a:11},s:[['Lawn mowing','Front and back, up to 1/4 acre',55],['Pressure washing','Driveway or patio',120],['Garden cleanup','Half day',130]]},
+{id:'andre',ct:'Los Angeles',i:'AP',n:'Andre P.',c:'Auto',sk:'Mobile car detailing',r:4.9,jobs:73,rev:{w:8,m:25,a:60},ref:{w:3,m:6,a:13},s:[['Exterior wash and wax','Comes to you',60],['Full interior detail','Seats, carpet, windows',140],['Headlight restoration','Both lights',70]]},
+{id:'priya',ct:'Los Angeles',i:'PS',n:'Priya S.',c:'Events',sk:'Party setup · Bartending',r:4.8,jobs:44,rev:{w:5,m:15,a:38},ref:{w:4,m:8,a:15},s:[['Party setup and cleanup','Up to 4 hours',160],['Bartending','Per hour, 2-hour minimum',45],['Event serving','Per hour',35]]},
+{id:'rosa',ct:'Sacramento',i:'RG',n:'Rosa G.',c:'Cleaning',sk:'Deep cleaning · Laundry',r:4.9,jobs:85,rev:{w:6,m:22,a:70},ref:{w:1,m:5,a:10},s:[['Deep clean','4 hours',140],['Laundry and folding','Up to 3 loads',45],['Fridge and oven clean','Both appliances',70]]}
+];
+const caps={w:5,m:20,a:9999};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const money=v=>'$'+v.toFixed(2);
+const score=(p,k)=>p.rev[k]*3+Math.min(p.ref[k],caps[k]);
+const ranked=(k,c='All',ct='All')=>pros.filter(p=>(c==='All'||p.c===c)&&(ct==='All'||p.ct===ct)).sort((a,b)=>score(b,k)-score(a,k));
+const cities=['All',...new Set(pros.map(p=>p.ct))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
+const badges=p=>{const b=[];if(ranked('w',p.c)[0]===p)b.push(['','#1 in '+p.c+' this week']);if(ranked('w').indexOf(p)<3)b.push(['o','Top 3 on JOAT this week']);return b.length?`<span class="bdg">${b.map(x=>`<span class="${x[0]}">${esc(x[1])}</span>`).join('')}</span>`:''};
+let cat='All',q='',per='w',lbcat='All',lcity='All',lastFocus=null;
+
+function chips(){$('chips').innerHTML=cats.map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
+function podium(){$('podium').innerHTML=ranked('w').slice(0,3).map((p,i)=>`<button type="button" class="prow" data-id="${p.id}"><span class="rank">${i+1}</span><span class="av">${p.i}</span><span><b>${esc(p.n)}</b><small>${esc(p.sk)}</small></span><span class="sc">${score(p,'w')}</span></button>`).join('')}
+function grid(){
+const t=q.trim().toLowerCase();
+const list=pros.filter(p=>(cat==='All'||p.c===cat)&&(!t||(p.n+' '+p.sk+' '+p.c+' '+p.ct+' '+p.s.map(s=>s[0]).join(' ')).toLowerCase().includes(t)));
+$('bh').textContent=cat==='All'?'Browse JOATs':cat+' JOATs';
+$('grid').innerHTML=list.length?list.map(p=>`<button type="button" class="card" data-id="${p.id}"><span class="top"><span class="av">${p.i}</span><span><b>${esc(p.n)}</b><span class="sk">${esc(p.sk)} · ${esc(p.ct)}</span></span></span>${badges(p)}<span class="verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ID verified · 18+</span><span class="meta"><span><span class="star">★ ${p.r.toFixed(1)}</span> · ${p.jobs} jobs</span><span>from <strong>$${Math.min(...p.s.map(s=>s[2]))}</strong></span></span></button>`).join(''):(q.trim()?`<div class="empty">No JOATs match that yet. Try another word or category.</div>`:`<div class="empty">No JOATs in ${esc(cat)} yet. <a href="#join">Be the first</a> and take the #1 spot.</div>`);
+}
+function board(){
+$('lbcats').innerHTML=cats.map(c=>`<button type="button" data-lc="${esc(c)}" aria-pressed="${c===lbcat}">${c==='All'?'All industries':esc(c)}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
+const list=ranked(per,lbcat,lcity);
+if(!list.length){$('lbody').innerHTML=`<tr><td colspan="7" style="color:var(--mute)">No JOATs in ${lbcat==='All'?'this area':esc(lbcat)}${lcity==='All'?'':' in '+esc(lcity)} yet. <a href="#join">Be the first</a> and take the #1 spot.</td></tr>`;return}
+const top=Math.max(1,score(list[0],per));
+$('lbody').innerHTML=list.map((p,i)=>`<tr><td><span class="rk${i<3?' t':''}">${i+1}</span></td><td><span class="who"><span class="av">${p.i}</span><button type="button" data-id="${p.id}">${esc(p.n)}</button></span></td><td class="num"><span class="star">★</span> ${p.r.toFixed(1)}</td><td class="num">${p.rev[per]}</td><td class="num">${Math.min(p.ref[per],caps[per])}</td><td class="num"><b>${score(p,per)}</b></td><td style="width:22%"><div class="bar"><i style="width:${Math.round(score(p,per)/top*100)}%"></i></div></td></tr>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
+}
+function open(id){
+const p=pros.find(x=>x.id===id);if(!p)return;
+lastFocus=document.activeElement;
+const rank=ranked('w',p.c,p.ct).indexOf(p)+1;
+$('panel').innerHTML=`<div class="ptop"><span class="verified"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ID verified · 18+</span><button type="button" class="x" id="x" aria-label="Close">×</button></div>
+<div class="pid"><span class="av">${p.i}</span><div><h2 id="pname">${esc(p.n)}</h2><div class="sk" style="color:var(--mute)">${esc(p.sk)} · ${esc(p.ct)}</div></div></div>${badges(p)}
+<div class="stats"><div><b>${p.r.toFixed(1)}</b><span>${p.rev.a} reviews</span></div><div><b>${p.jobs}</b><span>jobs done</span></div><div><b style="color:var(--teal)">#${rank}</b><span>in ${esc(p.c)}, ${esc(p.ct)}</span></div></div>
+<form id="bk" style="display:grid;gap:14px">
+<fieldset style="border:0;margin:0;padding:0;display:grid;gap:8px"><legend style="font-weight:600;margin-bottom:8px">Choose a service</legend>
+${p.s.map((s,i)=>`<label class="svc"><input type="radio" name="svc" value="${i}"${i?'':' checked'}><span>${esc(s[0])}<small>${esc(s[1])}</small></span><b>$${s[2]}</b></label>`).join('')}
+</fieldset>
+<label for="desc">Describe the task<textarea id="desc" rows="3" placeholder="What needs doing, and anything the pro should know"></textarea></label>
+<label for="when">Date<input id="when" type="date"></label>
+<div class="sum" id="sum"></div>
+<div class="hold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Your payment is held and released to ${esc(p.n.split(' ')[0])} only after you mark the job complete.</span></div>
+${remote.includes(p.c)?"":`<div class="hold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>This is an in-person job, so you'll do a one-time photo ID check before your first booking. ${esc(p.n.split(" ")[0])} will see a Verified customer badge on your request.</span></div>`}
+<button class="btn" type="submit">Request booking</button>
+<div id="bkmsg" aria-live="polite"></div>
+<p class="demo" style="margin:0">Demo only: no booking is made and no payment is taken.</p>
+</form>`;
+const sum=()=>{const s=p.s[+$('bk').querySelector('input[name=svc]:checked').value],f=s[2]*.05;$('sum').innerHTML=`<div><span>${esc(s[0])}</span><span>${money(s[2])}</span></div><div><span style="color:var(--mute)">Service fee (5%)</span><span>${money(f)}</span></div><div class="t"><span>Total</span><span>${money(s[2]+f)}</span></div>`};
+sum();
+$('bk').addEventListener('change',sum);
+$('bk').addEventListener('submit',e=>{e.preventDefault();const s=p.s[+$('bk').querySelector('input[name=svc]:checked').value];$('bkmsg').innerHTML=`<div class="ok">Request sent to ${esc(p.n)} for ${esc(s[0])}. They'll accept or decline, and your exact address is shared only if they accept. In the real app, ${money(s[2]*1.05)} would be held until you mark the job complete.</div>`});
+$('x').addEventListener('click',close);
+$('ov').classList.add('on');$('ov').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+$('x').focus();
+}
+function close(){$('ov').classList.remove('on');$('ov').setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+$('lcity').innerHTML=cities.map(c=>`<option value="${esc(c)}">${c==='All'?'All cities':esc(c)}</option>`).join('');
+$('sk').innerHTML=[...cats.slice(1),'Other'].map(c=>`<option>${esc(c)}</option>`).join('');
+const sknote=()=>{const v=$('sk').value;$('sknote').textContent=licensed[v]||(v==='Other'?'Tell us your skill after sign-up. We add new industries as JOATs ask for them.':'')};
+sknote();$('sk').addEventListener('change',sknote);
+chips();podium();grid();board();
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips();grid()});
+$('sform').addEventListener('submit',e=>{e.preventDefault();q=$('q').value;grid();$('browse').scrollIntoView()});
+$('q').addEventListener('input',()=>{q=$('q').value;grid()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;board()});
+$('lbcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbcat=b.dataset.lc;board()});
+$('lcity').addEventListener('change',e=>{lcity=e.target.value;board()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)open(t.dataset.id)});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))close()});
+$('su').addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim(),ph=$('ph').value.trim();
+$('sumsg').innerHTML=(!/^\S+@\S+\.\S+$/.test(em)||ph.replace(/\D/g,'').length<10)?'<div class="ok" style="background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)">Enter a valid email and a 10-digit mobile number.</div>':'<div class="ok">In the real app, a 6-digit code goes to your email and another to your phone. Next comes the photo ID check, then you set your services and prices.</div>'});
+}
+</script>
+</body>
+</html>
