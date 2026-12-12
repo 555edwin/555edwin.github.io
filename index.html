@@ -264,8 +264,13 @@ td.num,th.num{text-align:right}
 .joinb{background:#3CC7B8;color:#14213D}
 .joinb .req li{background:#fff;color:#14213D}
 .joinb .demo{color:#3A4560}
-form.su{color:#14213D}
+form.su{color:#14213D;color-scheme:light}
 form.su input,form.su select{background:#F7F7F5;color:#14213D;border-color:#D5D7D2}
+form.su .svc{background:#F7F7F5;color:#14213D;border:1px solid #D5D7D2}
+form.su .svc:has(input:checked){background:#E3F4F7;border:2px solid #1E3A5F}
+form.su .svc input{accent-color:#1E3A5F}
+form.su .ok{background:#D3EEF5;color:#0B5566}
+form.su .demo{color:#56607A}
 .joinb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .joinb h2{color:#14213D}
 .req{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
@@ -456,7 +461,7 @@ const linkFor=c=>'https://joat.help/?ref='+c;
 const showLink=c=>{$('sumsg').innerHTML=`<div class="ok"><b>You're on the list!</b> We'll email you when JOAT launches near you.<br>Share your invite link. Every friend who joins with it is a referral for you.<div class="reflink"><input id="mylink" readonly value="${esc(linkFor(c))}" aria-label="Your invite link"><button type="button" id="cpy">Copy link</button>${navigator.share?'<button type="button" id="shr">Share</button>':''}</div></div>`;
 $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(c));$('cpy').textContent='Copied!'}catch{$('mylink').select()}};
 if($('shr'))$('shr').onclick=()=>navigator.share({title:'Join JOAT',text:'Join the JOAT waitlist with my invite link:',url:linkFor(c)}).catch(()=>{})};
-const warn=t=>`<div class="ok" style="background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)">${t}</div>`;
+const warn=t=>`<div class="ok" style="background:#FDE7C7;color:#7A3E06">${t}</div>`;
 $('su').addEventListener('change',e=>{if(e.target.name==='role'){const hire=e.target.value==='Hire a JOAT';$('sklabel').textContent=hire?'What do you need help with?':'Main skill';sknote()}});
 $('su').addEventListener('submit',async e=>{e.preventDefault();const f=$('su'),em=$('em').value.trim(),ph=$('ph').value.trim();
 if(!/^\S+@\S+\.\S+$/.test(em)){$('sumsg').innerHTML=warn('Enter a valid email address.');return}
