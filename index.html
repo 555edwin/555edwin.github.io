@@ -266,15 +266,23 @@ input,select,textarea{min-height:48px;padding:10px 14px;border:1px solid var(--l
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg><span><b>A photo ID check</b><br><span class="demo">Required before you can get paid or cash in referral rewards.</span></span></li>
 </ul>
 </div>
-<form class="su" id="su" novalidate>
-<h3 style="font-size:22px">Create your JOAT account</h3>
-<label for="em">Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
-<label for="ph">Mobile number<input id="ph" type="tel" autocomplete="tel" placeholder="(555) 010-0000"></label>
-<label for="sk">Main skill<select id="sk"></select></label>
+<form class="su" id="su" action="https://formspree.io/f/xrpkpryw" method="POST" novalidate>
+<h3 style="font-size:22px">Join the JOAT waitlist</h3>
+<p class="demo" style="margin:-6px 0 0">JOAT isn't open yet. Leave your details and we'll tell you when it launches near you.</p>
+<fieldset style="border:0;margin:0;padding:0;display:grid;gap:8px"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">I want to</legend>
+<label class="svc" style="font-weight:600"><input type="radio" name="role" value="Offer my skills" checked><span>Offer my skills as a JOAT</span></label>
+<label class="svc" style="font-weight:600"><input type="radio" name="role" value="Hire a JOAT"><span>Hire a JOAT</span></label>
+</fieldset>
+<label for="em">Email<input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label for="ph">Mobile number <span class="demo" style="font-weight:400">(optional)</span><input id="ph" name="phone" type="tel" autocomplete="tel" placeholder="(555) 010-0000"></label>
+<label for="ci">City<input id="ci" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Stockton"></label>
+<label for="sk"><span id="sklabel">Main skill</span><select id="sk" name="skill"></select></label>
 <p class="demo" id="sknote" style="margin:-6px 0 0" aria-live="polite"></p>
-<button class="btn" type="submit">Send verification codes</button>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<input type="hidden" name="_subject" value="New JOAT waitlist sign-up">
+<button class="btn" type="submit" id="subtn">Join the waitlist</button>
 <div id="sumsg" aria-live="polite"></div>
-<p class="demo" style="margin:0">Demo only: nothing you type here is saved or sent.</p>
+<p class="demo" style="margin:0">We'll only use this to contact you about JOAT's launch.</p>
 </form>
 </div></section>
 
@@ -405,8 +413,17 @@ $('lcity').addEventListener('change',e=>{lcity=e.target.value;board()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)open(t.dataset.id)});
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))close()});
-$('su').addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim(),ph=$('ph').value.trim();
-$('sumsg').innerHTML=(!/^\S+@\S+\.\S+$/.test(em)||ph.replace(/\D/g,'').length<10)?'<div class="ok" style="background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)">Enter a valid email and a 10-digit mobile number.</div>':'<div class="ok">In the real app, a 6-digit code goes to your email and another to your phone. Next comes the photo ID check, then you set your services and prices.</div>'});
+const warn=t=>`<div class="ok" style="background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)">${t}</div>`;
+$('su').addEventListener('change',e=>{if(e.target.name==='role'){const hire=e.target.value==='Hire a JOAT';$('sklabel').textContent=hire?'What do you need help with?':'Main skill';sknote()}});
+$('su').addEventListener('submit',async e=>{e.preventDefault();const f=$('su'),em=$('em').value.trim(),ph=$('ph').value.trim();
+if(!/^\S+@\S+\.\S+$/.test(em)){$('sumsg').innerHTML=warn('Enter a valid email address.');return}
+if(ph&&ph.replace(/\D/g,'').length<10){$('sumsg').innerHTML=warn('Enter a 10-digit mobile number, or leave it blank.');return}
+const b=$('subtn');b.disabled=true;b.textContent='Sending…';
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+if(r.ok){f.reset();$('sklabel').textContent='Main skill';sknote();$('sumsg').innerHTML='<div class="ok">You\'re on the list! We\'ll email you when JOAT launches near you.</div>'}
+else{const d=await r.json().catch(()=>({}));$('sumsg').innerHTML=warn((d.errors||[]).map(x=>x.message).join(' ')||'Something went wrong. Please try again.')}}
+catch{$('sumsg').innerHTML=warn('Couldn\'t send right now. Check your connection and try again.')}
+finally{b.disabled=false;b.textContent='Join the waitlist'}});
 }
 </script>
 </body>
