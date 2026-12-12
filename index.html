@@ -280,10 +280,19 @@ input,select,textarea{min-height:48px;padding:10px 14px;border:1px solid var(--l
 <p class="demo" id="sknote" style="margin:-6px 0 0" aria-live="polite"></p>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <input type="hidden" name="_subject" value="New JOAT waitlist sign-up">
+<input type="hidden" name="referral_code" id="rcode">
+<input type="hidden" name="referred_by" id="rby">
+<p class="ok" id="invited" hidden style="margin:0"></p>
 <button class="btn" type="submit" id="subtn">Join the waitlist</button>
 <div id="sumsg" aria-live="polite"></div>
+<p class="demo" style="margin:0">After you join, you'll get your own invite link. Each friend who joins with it counts as a referral, and referrals turn into leaderboard points once JOAT launches and that friend finishes their first paid job (up to 5 a week).</p>
 <p class="demo" style="margin:0">We'll only use this to contact you about JOAT's launch.</p>
 </form>
+<style>
+.reflink{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.reflink input{flex:1 1 200px;min-height:44px;font-size:15px;background:#fff;color:#14213D;border:1px solid #9BC9D3}
+.reflink button{min-height:44px;padding:0 16px;border-radius:12px;border:none;background:var(--navy);color:#fff;font-weight:600}
+</style>
 </div></section>
 
 <style>
@@ -413,14 +422,27 @@ $('lcity').addEventListener('change',e=>{lcity=e.target.value;board()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)open(t.dataset.id)});
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))close()});
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const cleanCode=s=>{s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return /^[A-Z0-9]{4,12}$/.test(s)?s:''};
+const newCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint32Array(6);crypto.getRandomValues(r);return [...r].map(n=>a[n%a.length]).join('')};
+const urlRef=cleanCode(new URLSearchParams(location.search).get('ref'));
+if(urlRef)store.set('joat_ref',urlRef);
+const myCode=store.get('joat_code')||'';
+const refBy=urlRef||cleanCode(store.get('joat_ref'));
+if(refBy&&refBy!==myCode){$('rby').value=refBy;$('invited').hidden=false;$('invited').textContent='You were invited by a friend (code '+refBy+'). Joining gives them a referral.'}
+const linkFor=c=>'https://joat.help/?ref='+c;
+const showLink=c=>{$('sumsg').innerHTML=`<div class="ok"><b>You're on the list!</b> We'll email you when JOAT launches near you.<br>Share your invite link. Every friend who joins with it is a referral for you.<div class="reflink"><input id="mylink" readonly value="${esc(linkFor(c))}" aria-label="Your invite link"><button type="button" id="cpy">Copy link</button>${navigator.share?'<button type="button" id="shr">Share</button>':''}</div></div>`;
+$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(c));$('cpy').textContent='Copied!'}catch{$('mylink').select()}};
+if($('shr'))$('shr').onclick=()=>navigator.share({title:'Join JOAT',text:'Join the JOAT waitlist with my invite link:',url:linkFor(c)}).catch(()=>{})};
 const warn=t=>`<div class="ok" style="background:light-dark(#FDE7C7,#4A3110);color:light-dark(#7A3E06,#F5B252)">${t}</div>`;
 $('su').addEventListener('change',e=>{if(e.target.name==='role'){const hire=e.target.value==='Hire a JOAT';$('sklabel').textContent=hire?'What do you need help with?':'Main skill';sknote()}});
 $('su').addEventListener('submit',async e=>{e.preventDefault();const f=$('su'),em=$('em').value.trim(),ph=$('ph').value.trim();
 if(!/^\S+@\S+\.\S+$/.test(em)){$('sumsg').innerHTML=warn('Enter a valid email address.');return}
 if(ph&&ph.replace(/\D/g,'').length<10){$('sumsg').innerHTML=warn('Enter a 10-digit mobile number, or leave it blank.');return}
 const b=$('subtn');b.disabled=true;b.textContent='Sending…';
+const code=store.get('joat_code')||newCode();$('rcode').value=code;
 try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-if(r.ok){f.reset();$('sklabel').textContent='Main skill';sknote();$('sumsg').innerHTML='<div class="ok">You\'re on the list! We\'ll email you when JOAT launches near you.</div>'}
+if(r.ok){store.set('joat_code',code);const by=$('rby').value;f.reset();$('rcode').value=code;$('rby').value=by;$('sklabel').textContent='Main skill';sknote();showLink(code)}
 else{const d=await r.json().catch(()=>({}));$('sumsg').innerHTML=warn((d.errors||[]).map(x=>x.message).join(' ')||'Something went wrong. Please try again.')}}
 catch{$('sumsg').innerHTML=warn('Couldn\'t send right now. Check your connection and try again.')}
 finally{b.disabled=false;b.textContent='Join the waitlist'}});
