@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JOAT demo</title>
 <meta name="description" content="A demo of JOAT, a marketplace where verified adults offer their skills and prices for paid tasks. Sample data only.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -33,14 +34,21 @@ button{cursor:pointer}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;color:#fff;text-decoration:none;letter-spacing:.02em;display:inline-block;transform:skewX(-12deg)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;color:#fff;text-decoration:none;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+.logo svg{width:1.6em;height:1.6em;color:#3CC7B8;flex:none}
 header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 header nav a{color:#D6DDEA;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
 header nav a:hover{background:#ffffff14;color:#fff}
 header .join{background:#3CC7B8;color:#08101F;font-weight:700}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="goatj" viewBox="0 0 120 120">
+<path d="M66 32 V74 a22 22 0 0 1 -44 0" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
+<path d="M58.5 38 C58 24 66 10 86 2 C79 13 75 25 73.5 38 Z" fill="currentColor"/>
+<path d="M72 44 C81 46 91 53 97 64 C87 65 78 61 72 54 Z" fill="currentColor"/>
+<path d="M37 94 L44 115 L53 95 Z" fill="currentColor"/>
+</symbol></defs></svg>
 <header><div class="wrap">
-<a class="logo" href="#top">JOAT</a>
+<a class="logo" href="#top" aria-label="JOAT home"><svg aria-hidden="true"><use href="#goatj"/></svg>JOAT</a>
 <nav aria-label="Main">
 <a href="#browse">Browse</a><a href="#leaderboard">Leaderboard</a><a href="#fees">How it works</a><a href="#safety">Safety</a><a class="join" href="#join">Become a JOAT</a>
 </nav>
@@ -300,7 +308,7 @@ footer{background:var(--deep);color:#A5AEC2;padding-block:32px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 </style>
 <footer><div class="wrap">
-<span class="logo" style="font-size:20px">JOAT</span>
+<span class="logo" style="font-size:20px"><svg aria-hidden="true"><use href="#goatj"/></svg>JOAT</span>
 <span>Demo website · sample data · no real payments</span>
 </div></footer>
 
